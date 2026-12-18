@@ -6,6 +6,8 @@ import { Toaster } from "react-hot-toast";
 import AuthProvider from "./context/AuthProvider.tsx";
 import LoginPage from "./pages/LoginPage.tsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import RegisterPage from "./pages/RegisterPage.tsx";
+import ProtectedRoute from "./components/ProtectedRoute.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -13,8 +15,16 @@ createRoot(document.getElementById("root")!).render(
       <AuthProvider>
         <Toaster />
         <Routes>
-          <Route path="/" element={<App />}></Route>
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <App />
+              </ProtectedRoute>
+            }
+          ></Route>
           <Route path="/login" element={<LoginPage />}></Route>
+          <Route path="/register" element={<RegisterPage />}></Route>
         </Routes>
       </AuthProvider>
     </BrowserRouter>
