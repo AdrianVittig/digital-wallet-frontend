@@ -12,7 +12,7 @@ export default function RegisterForm() {
   const navigate = useNavigate();
 
   return (
-    <div className="auth-form">
+    <div className="auth-form register-form">
       <form
         onSubmit={async (e) => {
           e.preventDefault();

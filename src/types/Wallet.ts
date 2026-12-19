@@ -4,3 +4,10 @@ export interface WalletResponse {
   iban: string;
   userId: number;
 }
+
+export interface MonthSummary {
+  income: number;
+  expense: number;
+  changeIncome: number | null;
+  changeExpense: number | null;
+}

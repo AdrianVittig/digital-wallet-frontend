@@ -11,7 +11,7 @@ export default function LoginForm() {
   const navigate = useNavigate();
 
   return (
-    <div className="auth-form">
+    <div className="auth-form login-form">
       <form
         onSubmit={async (e) => {
           e.preventDefault();

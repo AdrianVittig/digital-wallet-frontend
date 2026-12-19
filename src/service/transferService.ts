@@ -29,10 +29,6 @@ export async function createTransfer(
   if (!context.token) {
     return;
   }
-
-  if (!context.token) {
-    return;
-  }
   const res = await fetchAuthenticated(
     "/transfers",
     {
@@ -41,6 +37,22 @@ export async function createTransfer(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(transferData),
+    },
+    context.token,
+  );
+
+  return res;
+}
+
+export async function getMonthlyStatistics(context: AuthContextType) {
+  if (!context.token) {
+    return;
+  }
+
+  const res = await fetchAuthenticated(
+    "/transfers/monthly",
+    {
+      method: "GET",
     },
     context.token,
   );
