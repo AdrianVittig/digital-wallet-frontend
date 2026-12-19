@@ -1,5 +1,12 @@
 import type { TransferCategory } from "../utils/enums";
 
+export interface TransferRequest {
+  toIban: string;
+  amount: number;
+  category: TransferCategory;
+  description: string;
+}
+
 export interface TransferResponse {
   id: number;
   fromIban: string;

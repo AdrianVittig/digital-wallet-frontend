@@ -1,0 +1,197 @@
+body {
+    margin: 0;
+    background: #f3f4f6;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #111;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "wallet stats"
+        "transfers form";
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.wallet-container {
+    grid-area: wallet;
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 28px;
+    background: linear-gradient(135deg, #6ff7f7, #5ceaf0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+}
+
+.wallet-container::after {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.wallet-balance {
+    margin: 0;
+    font-size: 3.2rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.wallet-iban {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+    font-family: ui-monospace, monospace;
+}
+
+.transfers-container,
+.transfer-form {
+    background: #fff;
+    border-radius: 28px;
+    padding: 28px;
+}
+
+.transfers-container {
+    grid-area: transfers;
+}
+
+.transfer-form {
+    grid-area: form;
+}
+
+.transfers-container::before {
+    content: "Recent transactions";
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.transfers-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.transfers-list-li {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    grid-template-areas:
+        "icon to amount"
+        "icon date amount";
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.transfers-list-li::before {
+    content: "↗";
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ff6b57;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.transfers-list-li p {
+    margin: 0;
+}
+
+.transfers-list-li-toIban {
+    grid-area: to;
+    font-weight: 600;
+}
+
+.transfers-list-li-createdAt {
+    grid-area: date;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.transfers-list-li-amount {
+    grid-area: amount;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.transfer-form::before {
+    content: "Send transfer";
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.transfer-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.transfer-form label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 8px;
+}
+
+.transfer-form input,
+.transfer-form select {
+    background: #f3f4f6;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.transfer-form input:focus,
+.transfer-form select:focus {
+    background: #fff;
+    border-color: #111;
+}
+
+.transfer-form button[type="submit"] {
+    margin-top: 16px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.transfer-form button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "wallet"
+            "transfers"
+            "form";
+    }
+}

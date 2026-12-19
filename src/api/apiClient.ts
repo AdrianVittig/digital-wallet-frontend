@@ -8,6 +8,7 @@ export default async function fetchAuthenticated(
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers: {
+      ...options.headers,
       Authorization: `Bearer ${jwtToken}`,
     },
   });

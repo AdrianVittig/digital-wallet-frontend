@@ -6,6 +6,7 @@ import { useAuth } from "../context/useAuth";
 import { getTransfers } from "../service/transferService";
 import type { TransferResponse } from "../types/Transfer";
 import TransferList from "../components/TransferList";
+import TransferForm from "../components/TransferForm";
 
 export default function HomePage() {
   const [wallet, setWallet] = useState<WalletResponse | null>(null);
@@ -43,9 +44,10 @@ export default function HomePage() {
 
   if (wallet) {
     return (
-      <>
-        <Wallet wallet={wallet} /> <TransferList transferList={transfers} />
-      </>
+      <div className="dashboard">
+        <Wallet wallet={wallet} /> <TransferList transferList={transfers} />{" "}
+        <TransferForm onSuccess={updateDashboard} />
+      </div>
     );
   } else {
     return <p>Loading...</p>;

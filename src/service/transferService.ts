@@ -1,6 +1,7 @@
 import toast from "react-hot-toast";
 import fetchAuthenticated from "../api/apiClient";
 import type { AuthContextType } from "../types/Auth";
+import type { TransferRequest } from "../types/Transfer";
 
 export async function getTransfers(context: AuthContextType) {
   if (!context.token) {
@@ -19,4 +20,30 @@ export async function getTransfers(context: AuthContextType) {
   } catch {
     toast.error("Transfers could not fetch properly!");
   }
+}
+
+export async function createTransfer(
+  context: AuthContextType,
+  { transferData }: { transferData: TransferRequest },
+) {
+  if (!context.token) {
+    return;
+  }
+
+  if (!context.token) {
+    return;
+  }
+  const res = await fetchAuthenticated(
+    "/transfers",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(transferData),
+    },
+    context.token,
+  );
+
+  return res;
 }

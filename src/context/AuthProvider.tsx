@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import type { LoginRequest, RegisterRequest } from "../types/Auth";
 import { login, register } from "../service/authService";
+import { getTokenExp } from "../utils/authHelpers";
 
 export default function AuthProvider({
   children,
@@ -29,10 +30,42 @@ export default function AuthProvider({
     localStorage.setItem("token", response.token);
   }
 
-  const contextLogout = () => {
+  const contextLogout = useCallback(() => {
     setToken(null);
     localStorage.removeItem("token");
-  };
+  }, [setToken]);
+
+  const contextAutoLogout = useCallback(() => {
+    try {
+      if (!token) {
+        return;
+      }
+      const tokenExp = getTokenExp(token);
+
+      if (Number.isNaN(tokenExp)) {
+        return;
+      }
+
+      return setTimeout(
+        () => {
+          contextLogout();
+        },
+        Math.max(0, tokenExp),
+      );
+    } catch {
+      const id = setTimeout(() => {
+        contextLogout();
+      }, 0);
+      return id;
+    }
+  }, [token, contextLogout]);
+
+  useEffect(() => {
+    const timerId = contextAutoLogout();
+    return () => {
+      clearTimeout(timerId);
+    };
+  }, [token, contextAutoLogout]);
 
   return (
     <AuthContext.Provider
