@@ -1,9 +1,12 @@
-import type { TransferResponse } from "../types/Transfer";
+import type { TransferFilters, TransferResponse } from "../types/Transfer";
+import TransferFiltersForm from "./TransferFiltersForm";
 
 export default function TransferList({
   transferList,
+  setFilters,
 }: {
   transferList: TransferResponse[];
+  setFilters: (filters: TransferFilters) => void;
 }) {
   return (
     <div className="transfers-container">
@@ -24,6 +27,7 @@ export default function TransferList({
           </li>
         ))}
       </ul>
+      <TransferFiltersForm setFilters={setFilters} />
     </div>
   );
 }

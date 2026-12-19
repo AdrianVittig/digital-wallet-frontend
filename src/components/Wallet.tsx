@@ -16,6 +16,19 @@ export default function Wallet({
         Balance: {wallet.currentBalance.toFixed(2)} EUR
       </h2>
       <h5 className="wallet-iban">IBAN: {wallet.iban}</h5>
+      <button
+        className="btn-copy-iban"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(wallet.iban);
+            toast.success("IBAN copied successfully!");
+          } catch {
+            toast.error("An error occurred!");
+          }
+        }}
+      >
+        Copy IBAN
+      </button>
       {monthSummary && (
         <div className="wallet-summary">
           <p className="summary-income">
@@ -54,19 +67,6 @@ export default function Wallet({
           </p>
         </div>
       )}
-      <button
-        className="btn-copy-iban"
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(wallet.iban);
-            toast.success("IBAN copied successfully!");
-          } catch {
-            toast.error("An error occurred!");
-          }
-        }}
-      >
-        Copy IBAN
-      </button>
     </div>
   );
 }

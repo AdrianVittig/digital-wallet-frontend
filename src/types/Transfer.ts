@@ -1,4 +1,4 @@
-import type { TransferCategory } from "../utils/enums";
+import { TransferCategory } from "../utils/enums";
 
 export interface TransferRequest {
   toIban: string;
@@ -15,4 +15,12 @@ export interface TransferResponse {
   category: TransferCategory;
   description: string;
   createdAt: string;
+}
+
+export interface TransferFilters {
+  minAmount?: number;
+  maxAmount?: number;
+  fromDate?: string;
+  toDate?: string;
+  category?: TransferCategory;
 }

@@ -4,7 +4,7 @@ import { type MonthSummary, type WalletResponse } from "../types/Wallet";
 import { getWallet } from "../service/walletService";
 import { useAuth } from "../context/useAuth";
 import { getMonthlyStatistics, getTransfers } from "../service/transferService";
-import type { TransferResponse } from "../types/Transfer";
+import { type TransferFilters, type TransferResponse } from "../types/Transfer";
 import TransferList from "../components/TransferList";
 import TransferForm from "../components/TransferForm";
 import ChartData from "../components/ChartData";
@@ -18,6 +18,7 @@ export default function HomePage() {
   const [transfers, setTransfers] = useState<TransferResponse[]>([]);
   const [chartPoints, setChartPoints] = useState<ChartPoint[]>([]);
   const [monthSummary, setMonthSummary] = useState<MonthSummary | null>(null);
+  const [filters, setFilters] = useState<TransferFilters>({});
   const context = useAuth();
 
   const loadWallet = useCallback(async () => {
@@ -32,9 +33,9 @@ export default function HomePage() {
     if (!context || !context.token) {
       return;
     }
-    const response = await getTransfers(context);
+    const response = await getTransfers(context, filters);
     setTransfers(response.content);
-  }, [context.token]);
+  }, [context.token, filters]);
 
   const getData = useCallback(async () => {
     if (!context || !context.token) {
@@ -67,7 +68,7 @@ export default function HomePage() {
         <NavigationBar />
         <div className="dashboard">
           <Wallet wallet={wallet} monthSummary={monthSummary} />
-          <TransferList transferList={transfers} />{" "}
+          <TransferList transferList={transfers} setFilters={setFilters} />{" "}
           <TransferForm onSuccess={updateDashboard} />
           <ChartData data={chartPoints} />
         </div>
