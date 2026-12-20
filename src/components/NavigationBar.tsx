@@ -10,6 +10,7 @@ export default function NavigationBar() {
     <nav className="navigation-bar">
       <Link to="/">Home</Link>
       <Link to="/analytics">Analytics</Link>
+      <Link to="/profile">Profile</Link>
       <button onClick={() => context.contextLogout()} className="logout">
         Log out
       </button>

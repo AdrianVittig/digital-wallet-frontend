@@ -1,5 +1,7 @@
-import { API_URL } from "../api/apiClient";
+import toast from "react-hot-toast";
+import fetchAuthenticated, { API_URL } from "../api/apiClient";
 import type {
+  AuthContextType,
   AuthSuccessfulResponse,
   LoginRequest,
   RegisterRequest,
@@ -43,4 +45,24 @@ export async function register({
   const context = (await res.json()) as AuthSuccessfulResponse;
 
   return context;
+}
+
+export async function getCurrentUserInfo(context: AuthContextType) {
+  if (!context.token) {
+    return;
+  }
+
+  try {
+    const res = await fetchAuthenticated(
+      `/auth/me`,
+      {
+        method: "GET",
+      },
+      context.token,
+    );
+
+    return res;
+  } catch {
+    toast.error("Could not get email!");
+  }
 }

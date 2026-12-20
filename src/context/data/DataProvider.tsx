@@ -21,7 +21,6 @@ export default function DataProvider({ children }: { children: ReactNode }) {
     const response = await getMonthlyStatistics(context);
     const res = createChartData({ data: response });
     const summaryRes = calculateMonthSummary(response, new Date());
-    console.log(summaryRes);
 
     if (summaryRes) setMonthSummary(summaryRes);
     setChartPoints(res);

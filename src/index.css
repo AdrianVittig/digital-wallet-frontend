@@ -237,7 +237,7 @@ body {
 }
 
 .chart-container:has(.recharts-pie)::before {
-    content: "Expenses by category";
+    content: "Expenses by month";
 }
 
 .chart-container[data-title]::before {
@@ -522,6 +522,81 @@ body {
 
 .auth-form button[type="submit"]:hover {
     opacity: 0.8;
+}
+
+.profile-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 32px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.profile-heading h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #111827;
+}
+
+.profile-heading p {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.profile-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 28px 0;
+}
+
+.profile-details h3 {
+    margin: 0 0 20px;
+    font-size: 17px;
+    color: #111827;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.profile-field-label {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.profile-field-value {
+    color: #111827;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 @media (min-width: 901px) and (min-height: 700px) {

@@ -1,4 +1,4 @@
-import ExpensesByCategoryPieChart from "../components/ExpensesByCategoryPieChart";
+import ExpensesByMonthPieChart from "../components/ExpensesByMonthPieChart";
 import MonthSummaryChartData from "../components/MonthSummaryChartData";
 import NavigationBar from "../components/NavigationBar";
 import { useChartData } from "../context/data/useChartData";
@@ -16,7 +16,7 @@ export default function AnalyticsPage() {
       <NavigationBar />
       <div className="charts-container">
         <MonthSummaryChartData data={dataContext.chartPoints} />
-        <ExpensesByCategoryPieChart data={dataContext.chartPoints} />
+        <ExpensesByMonthPieChart data={dataContext.chartPoints} />
       </div>
     </>
   );
