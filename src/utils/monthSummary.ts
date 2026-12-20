@@ -1,10 +1,8 @@
 import type { MonthlyStatistics } from "../types/Chart";
-import type { MonthSummary } from "../types/Wallet";
-
 export function calculateMonthSummary(
   data: MonthlyStatistics[],
   date: Date,
-): MonthSummary {
+): MonthlyStatistics {
   const month = date.getMonth() + 1;
   const year = date.getFullYear();
 
@@ -28,6 +26,8 @@ export function calculateMonthSummary(
       expense: 0,
       changeIncome: null,
       changeExpense: null,
+      year: new Date().getFullYear(),
+      month: new Date().getMonth(),
     };
   }
 
@@ -37,12 +37,16 @@ export function calculateMonthSummary(
       expense: found.expense,
       changeIncome: null,
       changeExpense: null,
+      year: found.year,
+      month: found.month,
     };
   }
 
   return {
     income: found.income,
     expense: found.expense,
+    year: found.year,
+    month: found.month,
     changeIncome: calculateChange(found.income, prevMonthFound.income),
     changeExpense: calculateChange(found.expense, prevMonthFound.expense),
   };

@@ -8,6 +8,8 @@ import LoginPage from "./pages/LoginPage.tsx";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import RegisterPage from "./pages/RegisterPage.tsx";
 import ProtectedRoute from "./components/ProtectedRoute.tsx";
+import AnalyticsPage from "./pages/AnalyticsPage.tsx";
+import DataProvider from "./context/data/DataProvider.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -19,7 +21,19 @@ createRoot(document.getElementById("root")!).render(
             path="/"
             element={
               <ProtectedRoute>
-                <App />
+                <DataProvider>
+                  <App />
+                </DataProvider>
+              </ProtectedRoute>
+            }
+          ></Route>
+          <Route
+            path="/analytics"
+            element={
+              <ProtectedRoute>
+                <DataProvider>
+                  <AnalyticsPage />
+                </DataProvider>
               </ProtectedRoute>
             }
           ></Route>

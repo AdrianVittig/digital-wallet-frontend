@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
 export default function NavigationBar() {
@@ -7,6 +8,8 @@ export default function NavigationBar() {
   }
   return (
     <nav className="navigation-bar">
+      <Link to="/">Home</Link>
+      <Link to="/analytics">Analytics</Link>
       <button onClick={() => context.contextLogout()} className="logout">
         Log out
       </button>

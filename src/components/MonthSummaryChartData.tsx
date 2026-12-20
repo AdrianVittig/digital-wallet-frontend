@@ -9,7 +9,11 @@ import {
 } from "recharts";
 import type { ChartPoint } from "../types/Chart";
 
-export default function ChartData({ data }: { data: ChartPoint[] }) {
+export default function MonthSummaryChartData({
+  data,
+}: {
+  data: ChartPoint[];
+}) {
   return (
     <div className="chart-container">
       <ResponsiveContainer>

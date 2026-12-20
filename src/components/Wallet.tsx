@@ -8,8 +8,6 @@ export default function Wallet({
   wallet: WalletResponse;
   monthSummary: MonthSummary | null;
 }) {
-  console.log(monthSummary);
-
   return (
     <div className="wallet-container">
       <h2 className="wallet-balance">
