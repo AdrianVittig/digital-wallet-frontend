@@ -53,7 +53,11 @@ export default function HomePage() {
         <NavigationBar />
         <div className="dashboard">
           <Wallet wallet={wallet} monthSummary={dataContext.monthSummary} />
-          <TransferList transferList={transfers} setFilters={setFilters} />{" "}
+          <TransferList
+            transferList={transfers}
+            setFilters={setFilters}
+            fromIban={wallet.iban}
+          />{" "}
           <TransferForm onSuccess={updateDashboard} />
           <MonthSummaryChartData data={dataContext.chartPoints} />
         </div>
