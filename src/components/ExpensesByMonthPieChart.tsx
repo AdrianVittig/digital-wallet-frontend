@@ -49,10 +49,6 @@ export default function ExpensesByMonthPieChart({
         <PieChart>
           <Pie
             data={data}
-            startAngle={180}
-            endAngle={0}
-            cx="50%"
-            cy="100%"
             label
             dataKey="expense"
             fill="red"

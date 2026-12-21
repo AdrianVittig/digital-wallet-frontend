@@ -71,3 +71,19 @@ export async function getMonthlyStatistics(context: AuthContextType) {
 
   return res;
 }
+
+export async function getExpensesForAllCategories(context: AuthContextType) {
+  if (!context.token) {
+    return;
+  }
+
+  const res = await fetchAuthenticated(
+    "/transfers/monthly/expenses/category",
+    {
+      method: "GET",
+    },
+    context.token,
+  );
+
+  return res;
+}
