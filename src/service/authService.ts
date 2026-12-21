@@ -3,6 +3,7 @@ import fetchAuthenticated, { API_URL } from "../api/apiClient";
 import type {
   AuthContextType,
   AuthSuccessfulResponse,
+  ChangePasswordRequestDto,
   LoginRequest,
   RegisterRequest,
 } from "../types/Auth";
@@ -64,5 +65,35 @@ export async function getCurrentUserInfo(context: AuthContextType) {
     return res;
   } catch {
     toast.error("Could not get email!");
+  }
+}
+
+export async function changePassword({
+  context,
+  data,
+}: {
+  context: AuthContextType;
+  data: ChangePasswordRequestDto;
+}) {
+  if (!context.token) {
+    return;
+  }
+
+  try {
+    await fetchAuthenticated(
+      "/auth/change-password",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      },
+      context.token,
+    );
+    toast.success("Successfully changed password! You have to log in again!");
+    context.contextLogout();
+  } catch (err) {
+    toast.error(`Could not change password! ${err}`);
   }
 }

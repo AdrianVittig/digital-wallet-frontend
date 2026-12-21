@@ -9,6 +9,11 @@ export interface RegisterRequest {
   confirmPassword: string;
 }
 
+export interface ChangePasswordRequestDto {
+  oldPassword: string;
+  newPassword: string;
+}
+
 export interface AuthSuccessfulResponse {
   token: string;
 }

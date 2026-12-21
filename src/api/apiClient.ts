@@ -14,8 +14,11 @@ export default async function fetchAuthenticated(
   });
 
   if (!response.ok) {
-    throw new Error(`Authentication failed! ${response.status}`);
+    throw new Error(`Request failed! ${response.status}`);
   }
 
-  return response.json();
+  const resText = await response.text();
+  if (resText.length > 0) {
+    return JSON.parse(resText);
+  }
 }
