@@ -1,0 +1,125 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background: rgba(12, 30, 40, 0.55);
+    backdrop-filter: blur(6px);
+    animation: modal-fade 0.2s ease-out;
+}
+
+.modal {
+    width: 100%;
+    max-width: 400px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    animation: modal-pop 0.25s ease-out;
+}
+
+.modal-header {
+    padding: 24px;
+    background: linear-gradient(135deg, #123b50, #087e83, #16b8b0);
+    color: #fff;
+    text-align: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.modal-amount {
+    margin: 8px 0 0;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.modal-details {
+    margin: 0;
+    padding: 8px 24px;
+}
+
+.modal-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.modal-row:last-child {
+    border-bottom: none;
+}
+
+.modal-row dt {
+    color: #888;
+}
+
+.modal-row dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 8px 24px 24px;
+}
+
+.modal-actions button {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s, opacity 0.15s;
+}
+
+.modal-actions button:hover:not(:disabled) {
+    background: #f3f4f6;
+    transform: translateY(-1px);
+}
+
+.modal-actions .btn-approve {
+    background: #000;
+    border-color: #000;
+    color: #fff;
+}
+
+.modal-actions .btn-approve:hover:not(:disabled) {
+    background: #087e83;
+    border-color: #087e83;
+}
+
+.modal-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes modal-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes modal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+}

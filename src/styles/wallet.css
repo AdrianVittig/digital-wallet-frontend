@@ -59,7 +59,7 @@
     position: relative;
     z-index: 1;
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.7);
+    background: linear-gradient(135deg, #123b50, #087e83, #16b8b0);
     color: #fff;
     border: none;
     border-radius: 999px;
@@ -71,7 +71,7 @@
 }
 
 .btn-copy-iban:hover {
-    background: #fff;
+    background: linear-gradient(135deg, #082331, #0a595c, #177571);
     transform: translateY(-2px);
 }
 

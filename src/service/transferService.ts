@@ -31,7 +31,7 @@ export async function getTransfers({
       {
         method: "GET",
       },
-      context.token,
+      context,
     );
 
     return res;
@@ -56,7 +56,7 @@ export async function createTransfer(
       },
       body: JSON.stringify(transferData),
     },
-    context.token,
+    context,
   );
 
   return res;
@@ -72,7 +72,7 @@ export async function getMonthlyStatistics(context: AuthContextType) {
     {
       method: "GET",
     },
-    context.token,
+    context,
   );
 
   return res;
@@ -88,7 +88,7 @@ export async function getExpensesForAllCategories(context: AuthContextType) {
     {
       method: "GET",
     },
-    context.token,
+    context,
   );
 
   return res;

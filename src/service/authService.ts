@@ -59,7 +59,7 @@ export async function getCurrentUserInfo(context: AuthContextType) {
       {
         method: "GET",
       },
-      context.token,
+      context,
     );
 
     return res;
@@ -89,7 +89,7 @@ export async function changePassword({
         },
         body: JSON.stringify(data),
       },
-      context.token,
+      context,
     );
     toast.success("Successfully changed password! You have to log in again!");
     context.contextLogout();

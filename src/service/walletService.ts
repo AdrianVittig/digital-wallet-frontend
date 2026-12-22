@@ -12,7 +12,7 @@ export async function getWallet(context: AuthContextType) {
       {
         method: "GET",
       },
-      context.token,
+      context,
     );
 
     return res;
