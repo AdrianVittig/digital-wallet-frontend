@@ -1,0 +1,94 @@
+.transfers-container {
+    grid-area: transfers;
+    height: 360px;
+}
+
+.transfers-container::before {
+    content: "Recent transactions";
+}
+
+.transfers-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.transfers-list-li {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    grid-template-areas:
+        "icon to amount"
+        "icon date amount";
+    align-items: center;
+    column-gap: 12px;
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.transfers-list-li::before {
+    content: "↗";
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ff6b57;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.transfers-list-li.incoming::before {
+    content: "↙";
+    background: #10be8a;
+    color: #fff;
+}
+
+.transfers-list-li-amount.incoming {
+    color: #10be8a;
+}
+
+.transfers-list-li.outgoing::before {
+    content: "↗";
+    background: #fa533d;
+    color: #fff;
+}
+
+.transfers-list-li-amount.outgoing {
+    color: #fa533d;
+}
+
+
+
+.transfers-list-li p {
+    margin: 0;
+}
+
+.transfers-list-li-toIban {
+    grid-area: to;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.transfers-list-li-createdAt {
+    grid-area: date;
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.transfers-list-li-amount {
+    grid-area: amount;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+    .transfers-container {
+        height: auto;
+    }
+}

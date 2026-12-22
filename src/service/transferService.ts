@@ -1,18 +1,24 @@
 import toast from "react-hot-toast";
 import fetchAuthenticated from "../api/apiClient";
 import type { AuthContextType } from "../types/Auth";
-import type { TransferFilters, TransferRequest } from "../types/Transfer";
+import type { TransferParams, TransferRequest } from "../types/Transfer";
 
-export async function getTransfers(
-  context: AuthContextType,
-  filters?: TransferFilters,
-) {
+export async function getTransfers({
+  context,
+  paramsData,
+}: {
+  context: AuthContextType;
+  paramsData: TransferParams;
+}) {
   if (!context.token) {
     return;
   }
   const params = new URLSearchParams();
-  if (filters) {
-    for (const [key, value] of Object.entries(filters)) {
+  params.append("page", String(paramsData.page));
+  params.append("size", String(10));
+
+  if (paramsData.filters) {
+    for (const [key, value] of Object.entries(paramsData.filters)) {
       if (value) {
         params.append(key, String(value));
       }

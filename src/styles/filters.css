@@ -1,0 +1,116 @@
+.filters-form {
+    flex: none;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.filters-form form {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.filters-form label {
+    font-size: 0.75rem;
+    color: #777;
+    white-space: nowrap;
+}
+
+.filters-form input,
+.filters-form select {
+    min-width: 0;
+    background: #f3f4f6;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.filters-form input:focus,
+.filters-form select:focus {
+    background: #fff;
+    border-color: #111;
+}
+
+.filters-form button {
+    border-radius: 999px;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: opacity 0.15s, background 0.15s;
+}
+
+.filters-form button[type="submit"] {
+    background: #000;
+    color: #fff;
+    border: none;
+}
+
+.filters-form button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+.filters-form button[type="button"] {
+    background: #fff;
+    color: #111;
+    border: 1px solid #ddd;
+}
+
+.filters-form button[type="button"]:hover {
+    background: #f3f4f6;
+}
+
+@media (max-width: 480px) {
+    .filters-form form {
+        grid-template-columns: auto 1fr;
+    }
+}
+
+.filters-toggle {
+    flex: none;
+    margin-bottom: 4px;
+}
+
+.filters-toggle summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    padding: 7px 16px;
+    border: 1px solid #111;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.filters-toggle summary::-webkit-details-marker {
+    display: none;
+}
+
+.filters-toggle summary::after {
+    content: "▾";
+}
+
+.filters-toggle summary:hover,
+.filters-toggle[open] summary {
+    background: #111;
+    color: #fff;
+}
+
+.filters-toggle[open] summary::after {
+    content: "▴";
+}
+
+.filters-toggle .filters-form {
+    margin: 8px 0 0;
+    padding-bottom: 8px;
+}

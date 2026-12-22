@@ -1,0 +1,120 @@
+.wallet-container {
+    grid-area: wallet;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 28px;
+    background: linear-gradient(135deg, #123b50, #087e83, #16b8b0);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+    box-shadow: 0 8px 24px rgba(8, 126, 131, 0.15);
+}
+
+.wallet-container::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -130px;
+    right: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.wallet-container::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -80px;
+    right: -80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.wallet-balance {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.wallet-iban {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: ui-monospace, monospace;
+}
+
+.btn-copy-iban {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.7);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-copy-iban:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+.wallet-summary {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin: 24px 0 0;
+}
+
+.wallet-summary p {
+    margin: 0;
+}
+
+.summary-income,
+.summary-expense {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.summary-positive,
+.summary-negative,
+.summary-neutral {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.summary-positive {
+    color: #86efac;
+}
+
+.summary-negative {
+    color: #fca5a5;
+}
+
+.summary-neutral {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+    .wallet-container {
+        min-height: 0;
+    }
+}

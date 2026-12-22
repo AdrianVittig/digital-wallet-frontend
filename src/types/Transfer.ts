@@ -17,6 +17,17 @@ export interface TransferResponse {
   createdAt: string;
 }
 
+export interface TransferParams {
+  page: number;
+  filters: TransferFilters;
+}
+
+export interface TransferRequestList {
+  page: number;
+  size: number;
+  filters: TransferFilters;
+}
+
 export interface TransferFilters {
   minAmount?: number;
   maxAmount?: number;

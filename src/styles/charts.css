@@ -1,0 +1,72 @@
+.chart-container {
+    height: 300px;
+}
+
+.dashboard .chart-container {
+    grid-area: stats;
+}
+
+.chart-container::before {
+    content: "Statistics";
+}
+
+.chart-container:has(.recharts-pie)::before {
+    content: "Expenses by month";
+}
+
+.chart-container[data-title]::before {
+    content: attr(data-title);
+}
+
+.chart-container .recharts-responsive-container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.chart-container .recharts-pie-sector {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.15s;
+}
+
+.chart-container .recharts-pie-sector:hover {
+    opacity: 0.8;
+}
+
+.chart-container .recharts-legend-item-text {
+    font-size: 0.85rem;
+}
+
+:has(> .chart-container):not(.dashboard) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px 24px;
+}
+
+:has(> .chart-container):not(.dashboard)>.navigation-bar {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+    .dashboard .chart-container {
+        height: auto;
+    }
+
+    :has(> .chart-container):not(.dashboard)>.chart-container {
+        height: clamp(260px, calc((100dvh - 120px) / 2), 420px);
+    }
+}
+
+@media (max-width: 900px) {
+    :has(> .chart-container):not(.dashboard) {
+        grid-template-columns: 1fr;
+    }
+}

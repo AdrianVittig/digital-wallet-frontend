@@ -1,0 +1,21 @@
+.transfers-container,
+.transfer-form,
+.chart-container {
+    background: #fff;
+    border-radius: 24px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.transfers-container::before,
+.transfer-form::before,
+.chart-container::before {
+    display: block;
+    flex: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}

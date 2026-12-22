@@ -1,0 +1,26 @@
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "wallet"
+        "stats"
+        "transfers"
+        "form";
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px 24px;
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+    .dashboard {
+        flex: 1;
+        min-height: 0;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "wallet stats"
+            "transfers form";
+    }
+}

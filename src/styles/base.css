@@ -1,0 +1,41 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #f3f4f6;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #111;
+}
+
+body {
+    display: block;
+    min-width: 0;
+}
+
+#root {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 901px) and (min-height: 700px) {
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #root {
+        height: 100dvh;
+    }
+}

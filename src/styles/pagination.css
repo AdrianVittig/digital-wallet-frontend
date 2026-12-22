@@ -1,0 +1,39 @@
+.pagination {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 8px;
+}
+
+.pagination .pages {
+    margin: 0;
+    min-width: 6rem;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.btn-previous,
+.btn-next {
+    padding: 4px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #fff;
+    color: #111827;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-previous:hover:not(:disabled),
+.btn-next:hover:not(:disabled) {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.btn-previous:disabled,
+.btn-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

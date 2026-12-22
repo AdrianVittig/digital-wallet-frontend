@@ -5,13 +5,23 @@ export default function TransferList({
   transferList,
   setFilters,
   fromIban,
+  page,
+  setPage,
+  totalPages,
 }: {
   transferList: TransferResponse[];
   setFilters: (filters: TransferFilters) => void;
   fromIban: string;
+  page: number;
+  setPage: (value: number) => void;
+  totalPages: number;
 }) {
   return (
     <div className="transfers-container">
+      <details className="filters-toggle">
+        <summary>Filters</summary>
+        <TransferFiltersForm setFilters={setFilters} />
+      </details>
       <ul className="transfers-list">
         {transferList.map((t) => (
           <li
@@ -34,7 +44,26 @@ export default function TransferList({
           </li>
         ))}
       </ul>
-      <TransferFiltersForm setFilters={setFilters} />
+
+      <div className="pagination">
+        <button
+          disabled={page <= 0}
+          onClick={() => setPage(page - 1)}
+          className="btn-previous"
+        >
+          Previous
+        </button>
+        <button
+          disabled={page >= totalPages - 1}
+          onClick={() => setPage(page + 1)}
+          className="btn-next"
+        >
+          Next
+        </button>
+        <p className="pages">
+          Page {page + 1} of {totalPages}
+        </p>
+      </div>
     </div>
   );
 }
